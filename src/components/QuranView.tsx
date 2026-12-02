@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useLib } from '@/lib/library-context';
 import surahsData from '@/data/surahs.json';
+import quranData from '@/data/quran-uthmani.json';
 
 interface Ayah {
   numberInSurah: number;
@@ -89,53 +90,20 @@ export function QuranView() {
     setLoadingSurah(true);
     let alive = true;
 
-    // Fetch surah text from reliable Quran API
-    fetch(`https://api.alquran.cloud/v1/surah/${selectedSurah}/quran-uthmani`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch surah');
-        return res.json();
-      })
-      .then((data) => {
-        if (!alive) return;
-        if (data.code === 200 && data.data) {
-          const s = data.data;
-          setSurahDetail({
-            number: s.number,
-            name: s.name,
-            englishName: s.englishName,
-            type: s.revelationType === 'Meccan' ? 'مكية' : 'مدنية',
-            versesCount: s.numberOfAyahs,
-            ayahs: s.ayahs.map((a: { numberInSurah: number; text: string }) => ({
-              numberInSurah: a.numberInSurah,
-              text: a.text,
-            })),
-          });
-        }
-      })
-      .catch(() => {
-        // Fallback offline mock for popular surahs
-        if (alive) {
-          const sInfo = surahsData.find((s) => s.number === selectedSurah);
-          if (sInfo) {
-            setSurahDetail({
-              number: sInfo.number,
-              name: sInfo.name,
-              englishName: sInfo.englishName,
-              type: sInfo.type === 'meccan' ? 'مكية' : 'مدنية',
-              versesCount: sInfo.versesCount,
-              ayahs: [
-                {
-                  numberInSurah: 1,
-                  text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-                },
-              ],
-            });
-          }
-        }
-      })
-      .finally(() => {
-        if (alive) setLoadingSurah(false);
+    const sInfo = surahsData.find((s) => s.number === selectedSurah);
+    if (sInfo) {
+      setSurahDetail({
+        number: sInfo.number,
+        name: sInfo.name,
+        englishName: sInfo.englishName,
+        type: sInfo.type === 'meccan' ? 'مكية' : 'مدنية',
+        versesCount: sInfo.versesCount,
+        ayahs: quranData.ayahs
+          .filter((a) => a.surah === selectedSurah)
+          .map((a) => ({ numberInSurah: a.ayah, text: a.text })),
       });
+    }
+    setLoadingSurah(false);
 
     return () => {
       alive = false;
@@ -217,7 +185,7 @@ export function QuranView() {
           </div>
           <div>
             <h2 className="text-base font-bold text-ink">القرآن الكريم والتلاوات</h2>
-            <p className="text-xs text-mut">المصحف الشريف كاملاً برسم المصحف العثماني مع التلاوات العطرة</p>
+            <p className="text-xs text-mut">المصحف الشريف كاملاً برسم المصحف العثماني مع التلاوات العطرة — النص من مشروع تنزيل (Tanzil) والخط من مجمع الملك فهد لطباعة المصحف الشريف</p>
           </div>
         </div>
 
@@ -316,7 +284,7 @@ export function QuranView() {
           {/* Bismillah (except Surah 9 At-Tawbah) */}
           {selectedSurah !== 9 && (
             <div className="text-center py-4">
-              <span className="font-serif text-2xl font-bold text-pri md:text-3xl">
+              <span className="quran-text text-2xl font-bold text-pri md:text-3xl">
                 بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
               </span>
             </div>
@@ -327,7 +295,7 @@ export function QuranView() {
             <div className="grid place-items-center py-16 text-sm text-mut">جارٍ تحميل آيات السورة الكريمة...</div>
           ) : (
             <div className="rounded-3xl border border-line bg-card p-6 shadow-sm md:p-10">
-              <div className="leading-[2.8] text-justify text-ink md:leading-[3.2]">
+              <div className="quran-text leading-[2.8] text-justify text-ink md:leading-[3.2]">
                 {surahDetail.ayahs.map((ayah) => {
                   const isBookmarked =
                     bookmarkedSurah === selectedSurah && bookmarkedAyah === ayah.numberInSurah;

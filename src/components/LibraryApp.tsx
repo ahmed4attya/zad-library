@@ -8,6 +8,7 @@ import { SearchView } from './SearchView';
 import { Sheet } from './Sheet';
 import { PrayerTimesView } from './PrayerTimesView';
 import { QiblaCompassView } from './QiblaCompassView';
+import { QuranView } from './QuranView';
 import { AzkarView } from './AzkarView';
 import { TasbeehView } from './TasbeehView';
 import { HadithView } from './HadithView';
@@ -53,7 +54,7 @@ function Shell() {
         {view === 'home' && <HomeView />}
         {view === 'prayer' && <PrayerTimesView />}
         {view === 'qibla' && <QiblaCompassView />}
-        {view === 'quran' && (<div className="mx-auto max-w-xl rounded-3xl border border-line bg-card p-8 text-center"><h2 className="text-xl font-bold text-ink">المصحف قريبًا</h2><p className="mt-2 text-sm text-mut">نراجع نص المصحف وعرضه بعناية قبل إعادة فتحه.</p></div>)}
+        {view === 'quran' && <QuranView />}
         {view === 'azkar' && <AzkarView />}
         {view === 'tasbeeh' && <TasbeehView />}
         {view === 'hadith' && <HadithView />}
