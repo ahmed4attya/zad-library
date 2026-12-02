@@ -19,6 +19,7 @@ import {
 import { useLib } from '@/lib/library-context';
 import surahsData from '@/data/surahs.json';
 import quranData from '@/data/quran-uthmani.json';
+import { KFGQPC_HAFS_BASE64 } from '@/data/kfgqpcHafsFont';
 
 interface Ayah {
   numberInSurah: number;
@@ -79,6 +80,11 @@ export function QuranView() {
       /* ignore */
     }
   };
+
+  useEffect(() => {
+    const face = new FontFace('KFGQPC Hafs', `url(data:font/ttf;base64,${KFGQPC_HAFS_BASE64})`);
+    face.load().then((loaded) => document.fonts.add(loaded)).catch(() => undefined);
+  }, []);
 
   // Load Surah content when selected
   useEffect(() => {

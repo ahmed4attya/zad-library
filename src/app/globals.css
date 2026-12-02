@@ -86,12 +86,6 @@ body {
 }
 
 
-@font-face {
-  font-family: 'KFGQPC Hafs';
-  src: url('/fonts/KFGQPC-Hafs-V30.ttf') format('truetype');
-  font-display: swap;
-}
-
 .quran-text {
   font-family: 'KFGQPC Hafs', serif;
   line-height: 2.6;
