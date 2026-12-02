@@ -20,7 +20,6 @@ import {
   Footprints,
   ShieldAlert,
 } from 'lucide-react';
-import { MosqueArt, QuranArt } from './Art';
 import { useLib } from '@/lib/library-context';
 import type { View } from '@/lib/types';
 
@@ -37,6 +36,9 @@ export function HomeHero() {
   const [v, setV] = useState('');
   const last = st.last ? data.by[st.last] : undefined;
 
+  const toLatinDigits = (value: string) =>
+    value.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+
   const formatCountdown = (totalSec: number) => {
     const h = Math.floor(totalSec / 3600);
     const m = Math.floor((totalSec % 3600) / 60);
@@ -45,7 +47,7 @@ export function HomeHero() {
   };
 
   const QUICK_ACTIONS: { key: View; label: string; desc: string; icon: typeof Clock; color: string }[] = [
-    { key: 'waqfa', label: 'وَقْفَة (صلاتك أولاً)', desc: 'شاشة كاملة إجبارية لترك الهاتف وإدراك الصلاة', icon: ShieldAlert, color: 'text-amber-600 bg-amber-500/10' },
+    { key: 'waqfa', label: 'وقفة (صلاتك أولاً)', desc: 'شاشة كاملة إجبارية لترك الهاتف وإدراك الصلاة', icon: ShieldAlert, color: 'text-amber-600 bg-amber-500/10' },
     { key: 'prayer', label: 'مواقيت الصلاة', desc: 'الأذان والعد التنازلي الدقيق', icon: Clock, color: 'text-[#B88B35] bg-[#B88B35]/10' },
     { key: 'quran', label: 'القرآن الكريم', desc: 'المصحف المرتل وتلاوات القراء', icon: BookOpen, color: 'text-[#1F6E4C] bg-[#1F6E4C]/10' },
     { key: 'azkar', label: 'الأذكار وحصن المسلم', desc: 'أذكار الصباح والمساء والرقية', icon: Sparkles, color: 'text-[#2D7A5B] bg-[#2D7A5B]/10' },
@@ -55,7 +57,7 @@ export function HomeHero() {
     { key: 'zakat', label: 'حاسبة الزكاة', desc: 'احتساب زكاة المال والذهب والأسهم', icon: Coins, color: 'text-[#B38734] bg-[#B38734]/10' },
     { key: 'calendar', label: 'التقويم الهجري', desc: 'المناسبات الشرعية وأيام البيض', icon: Calendar, color: 'text-[#256B4D] bg-[#256B4D]/10' },
     { key: 'hajj', label: 'الحج والعمرة الذكي', desc: 'عداد الطواف والسعي ودليل المناسك', icon: Footprints, color: 'text-[#B88B35] bg-[#B88B35]/10' },
-    { key: 'khatma', label: 'مُتتبع الورد والختمة', desc: 'خطط ختم القرآن ودعاء الختم', icon: BookmarkCheck, color: 'text-[#1F6E4C] bg-[#1F6E4C]/10' },
+    { key: 'khatma', label: 'متتبع الورد والختمة', desc: 'خطط ختم القرآن ودعاء الختم', icon: BookmarkCheck, color: 'text-[#1F6E4C] bg-[#1F6E4C]/10' },
     { key: 'names', label: 'أسماء الله الحسنى', desc: '99 اسماً جليلاً مع المعاني والتدبر', icon: Heart, color: 'text-[#A87B2C] bg-[#A87B2C]/10' },
     { key: 'radio', label: 'إذاعات القرآن الكريم', desc: 'بث إذاعي مباشر متواصل 24 ساعة', icon: Radio, color: 'text-[#194D35] bg-[#194D35]/10' },
   ];
@@ -67,10 +69,9 @@ export function HomeHero() {
         className="relative overflow-hidden rounded-[30px] border border-[rgba(201,162,74,.45)] p-6 shadow-sm md:p-8"
         style={{ backgroundImage: 'linear-gradient(135deg, var(--hero-a), var(--hero-b))' }}
       >
-        <MosqueArt className="pointer-events-none absolute bottom-0 end-0 w-[45%] max-w-[320px] opacity-[.12] sm:opacity-[.20]" />
-        <QuranArt className="pointer-events-none absolute bottom-0 start-0 w-[30%] max-w-[220px] opacity-30 sm:opacity-80" />
+        <div className="hero-pattern pointer-events-none absolute inset-0 opacity-[.07]" />
 
-        <div className="relative z-10 flex flex-col items-center text-center">
+        <div className="relative z-10 flex flex-col items-start text-start">
           <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card/70 px-4 py-1 text-xs text-pri backdrop-blur">
             <MapPin className="h-3.5 w-3.5 text-gold" />
             <span>{city.name}</span>
@@ -78,7 +79,7 @@ export function HomeHero() {
             <span>{prayerStatus.hijriStr}</span>
           </div>
 
-          <h1 className="mt-3 text-2xl font-extrabold text-pri sm:text-3xl md:text-4xl">
+          <h1 className="font-heading mt-3 text-2xl font-bold text-pri sm:text-3xl md:text-4xl">
             زاد المسلم | تطبيقك ومكتبتك الإسلامية الشاملة
           </h1>
           <p className="mt-1.5 max-w-xl text-xs text-mut sm:text-sm">
@@ -92,8 +93,8 @@ export function HomeHero() {
                 <Clock className="h-5 w-5" />
               </div>
               <div className="text-start">
-                <span className="text-[11px] text-mut">الصلاة القادمة: {prayerStatus.nextPrayer?.name} ({prayerStatus.nextPrayer?.formatted})</span>
-                <p className="font-mono text-base font-extrabold text-pri">
+                <span className="text-[11px] text-mut">الصلاة القادمة: {prayerStatus.nextPrayer?.name} ({toLatinDigits(prayerStatus.nextPrayer?.formatted ?? '')})</span>
+                <p dir="ltr" className="text-start font-mono text-base font-extrabold tabular-nums text-pri">
                   متبقي {formatCountdown(prayerStatus.timeRemainingSeconds)}
                 </p>
               </div>
@@ -136,7 +137,7 @@ export function HomeHero() {
           </form>
 
           {/* Action pills */}
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <div className="mt-4 flex flex-wrap justify-start gap-2">
             <button
               type="button"
               onClick={() => go('lib')}
@@ -167,7 +168,7 @@ export function HomeHero() {
       {/* Main Features Hubs Grid (المحاور الدينية الرئيسية) */}
       <div>
         <div className="flex items-center justify-between mb-3 px-1">
-          <h2 className="text-sm font-bold text-ink">المحاور الإسلامية المتكاملة</h2>
+          <h2 className="font-heading text-base font-bold text-ink">المحاور الإسلامية المتكاملة</h2>
           <span className="text-[11px] text-mut">خدمات المسلم اليومية</span>
         </div>
 
@@ -179,13 +180,13 @@ export function HomeHero() {
                 key={action.key}
                 type="button"
                 onClick={() => go(action.key)}
-                className="group flex flex-col items-start justify-between rounded-2xl border border-line bg-card p-4 text-start shadow-sm transition-all hover:border-gold hover:shadow-md"
+                className={`group flex flex-col items-start justify-between rounded-2xl border border-line bg-card p-4 text-start shadow-sm transition-all hover:border-gold hover:shadow-md ${action.key === 'radio' ? 'col-span-2 sm:col-span-3' : ''}`}
               >
                 <div className={`grid h-10 w-10 place-items-center rounded-xl ${action.color} group-hover:scale-105 transition-transform`}>
                   <IconComponent className="h-5 w-5" />
                 </div>
                 <div className="mt-3">
-                  <h3 className="text-xs font-bold text-ink group-hover:text-pri md:text-sm">
+                  <h3 className="font-heading text-sm font-bold text-ink group-hover:text-pri md:text-base">
                     {action.label}
                   </h3>
                   <p className="mt-0.5 text-[10px] text-mut md:text-[11px]">

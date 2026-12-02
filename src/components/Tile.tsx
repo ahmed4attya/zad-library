@@ -38,7 +38,7 @@ export function MoreTile({ onClick }: { onClick: () => void }) {
       className={BASE}
       style={{
         backgroundImage:
-          'radial-gradient(circle at 85% 0%, rgba(255,255,255,.18), transparent 55%), linear-gradient(145deg, #7E7E7E, #5F5F5F)',
+          'radial-gradient(circle at 85% 0%, rgba(255,255,255,.18), transparent 55%), linear-gradient(145deg, #C9B18C, #A98F63)',
       }}
     >
       <Icon name="dots" className="h-8 w-8" />

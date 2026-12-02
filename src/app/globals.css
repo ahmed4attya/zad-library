@@ -84,3 +84,14 @@ body {
     @apply border-brand-700 bg-brand-700 text-white;
   }
 }
+
+
+.font-heading {
+  font-family: 'Amiri', serif;
+}
+
+.hero-pattern {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201, 162, 74, .55) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(-45deg, rgba(31, 110, 76, .45) 0 1px, transparent 1px 18px);
+}
