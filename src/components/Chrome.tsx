@@ -33,7 +33,6 @@ import type { View } from '@/lib/types';
 const PRIMARY_NAV: { k: View; l: string; icon: typeof Home }[] = [
   { k: 'home', l: 'الرئيسية', icon: Home },
   { k: 'prayer', l: 'المواقيت', icon: Clock },
-  { k: 'quran', l: 'المصحف', icon: BookOpen },
   { k: 'azkar', l: 'الأذكار', icon: Sparkles },
   { k: 'lib', l: 'المكتبة', icon: Layers },
 ];
