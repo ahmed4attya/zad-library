@@ -13,6 +13,7 @@ export const tf = (s: number) => {
 export const cleanName = (s: string) => s.replace(/^[\d٠-٩]+\s*[-–.]\s*/, '').trim() || s;
 
 export function kindLabel(i: Item): string {
+  if (i.url) return 'رابط خارجي';
   if (i.kind === 'pdf') return 'PDF';
   if (i.kind === 'audio') {
     const e = /\.(\w+)$/.exec(i.name)?.[1];
