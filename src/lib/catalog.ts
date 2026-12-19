@@ -34,6 +34,7 @@ export function buildIndex(tree: CatNode): Index {
         title: name.replace(/\.[A-Za-z0-9]{2,4}$/, ''),
         kind: kindOf(f),
         path,
+        url: typeof f.url === 'string' && /^https:\/\//.test(f.url) ? f.url : undefined,
       };
       all.push(item);
       by[item.id] = item;

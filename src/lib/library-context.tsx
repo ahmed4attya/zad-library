@@ -49,7 +49,9 @@ const DEF: Persist = {
 };
 
 const KEY = 'zad:v2';
-const CKEY = 'zad:catalog';
+// إصدار جديد للكاش: الكتالوج الموثوق بدل فهرس Drive القديم، حتى لا يبقى القديم عند المستخدمين
+const CKEY = 'zad:catalog:v2-trusted';
+const OLD_CKEY = 'zad:catalog';
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 interface Sheet {
@@ -260,6 +262,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true;
     try {
+      localStorage.removeItem(OLD_CKEY);
       const c = localStorage.getItem(CKEY);
       if (c) {
         const parsed = JSON.parse(c);
@@ -355,6 +358,12 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
 
   const openFile = useCallback(
     (item: Item, list?: Item[]) => {
+      // عنصر الكتالوج الموثوق: يفتح المصدر الأصلي في تبويب جديد، لا Sheet/Drive
+      if (item.url) {
+        window.open(item.url, '_blank', 'noopener,noreferrer');
+        setSt((s) => ({ ...s, last: item.id }));
+        return;
+      }
       const q = list && list.length ? list : [item];
       const idx = q.findIndex((x) => x.id === item.id);
       setSheet({ item, queue: q, index: Math.max(0, idx) });

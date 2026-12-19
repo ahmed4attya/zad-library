@@ -2,6 +2,8 @@ export interface CatFile {
   id: string;
   name: string;
   mime?: string;
+  /** رابط خارجي لمصدر موثوق (بدل ملف Drive) */
+  url?: string;
 }
 
 export interface CatNode {
@@ -19,6 +21,8 @@ export interface Item {
   title: string;
   kind: Kind;
   path: string[];
+  /** رابط خارجي لمصدر موثوق؛ يُفتح في تبويب جديد بدل Sheet/Drive */
+  url?: string;
 }
 
 export interface Index {
