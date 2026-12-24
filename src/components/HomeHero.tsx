@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { FATHER_PORTRAIT } from './father-portrait-data';
 import {
   Clock,
   Compass,
@@ -71,7 +72,8 @@ export function HomeHero() {
       >
         <div className="hero-pattern pointer-events-none absolute inset-0 opacity-[.07]" />
 
-        <div className="relative z-10 flex flex-col items-start text-start">
+        <div className="relative z-10 flex flex-col items-start gap-4 text-start sm:flex-row md:gap-8">
+          <div className="flex min-w-0 flex-1 flex-col items-start">
           <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card/70 px-4 py-1 text-xs text-pri backdrop-blur">
             <MapPin className="h-3.5 w-3.5 text-gold" />
             <span>{city.name}</span>
@@ -162,6 +164,22 @@ export function HomeHero() {
               </button>
             )}
           </div>
+          </div>
+
+          {/* صدقة جارية — بورتريه الوالد رحمه الله */}
+          <figure className="order-first w-36 flex-none self-center text-center sm:order-none sm:w-40 sm:self-start md:w-56 lg:w-64">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={FATHER_PORTRAIT}
+              alt="الأستاذ جابر عبده عطية رحمه الله — اللهم اغفر له وارحمه واعف عنه وأكرم نزله ووسع مدخله واجعل قبره روضة من رياض الجنة"
+              width={520}
+              height={633}
+              className="block h-auto w-full rounded-[22px] border-2 border-[rgba(201,162,74,.65)] object-cover shadow-md"
+            />
+            <figcaption className="mt-2 text-[10px] leading-relaxed text-pri sm:text-xs">
+              صدقة جارية على روح الأستاذ جابر عبده عطية رحمه الله — لا تنسوه من دعائكم
+            </figcaption>
+          </figure>
         </div>
       </section>
 
